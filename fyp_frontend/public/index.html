@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0891b2" />
+    <meta
+      name="description"
+      content="IT Catalyst - AI-Powered Recruitment Platform"
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Performance optimizations -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    
+    <!-- Critical CSS to prevent white flash -->
+    <style>
+      /* Instant background color application */
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom right, #111827, #1f2937, #111827);
+        background-attachment: fixed;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      
+      /* Root div styling */
+      #root {
+        min-height: 100vh;
+        background: transparent;
+      }
+      
+      /* Loading state */
+      .app-loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: linear-gradient(to bottom right, #111827, #1f2937, #111827);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+      
+      /* Loading spinner */
+      .loader {
+        width: 48px;
+        height: 48px;
+        border: 3px solid #0891b2;
+        border-bottom-color: transparent;
+        border-radius: 50%;
+        display: inline-block;
+        box-sizing: border-box;
+        animation: rotation 1s linear infinite;
+      }
+      
+      @keyframes rotation {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* Prevent white flashes */
+      * {
+        box-sizing: border-box;
+      }
+    </style>
+    
+    <title>IT Catalyst - AI Recruitment Platform</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root">
+      <!-- Loading fallback with matching theme -->
+      <div class="app-loading">
+        <span class="loader"></span>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "IT Catalyst Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "catalyst-collection"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000", "type": "string" },
+    { "key": "candToken", "value": "", "type": "string" },
+    { "key": "empToken", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Auth Login (Candidate)",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"email\": \"candidate2@example.com\",\n  \"password\": \"StrongPass1!\"\n}"},
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api","auth","login"] }
+      }
+    },
+    {
+      "name": "Auth Login (Employer)",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"email\": \"recruiter2@example.com\",\n  \"password\": \"StrongPass1!\"\n}"},
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api","auth","login"] }
+      }
+    },
+    {
+      "name": "Jobs Search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/jobs?q=react&location=Remote&type=full-time&category=Web%20Developer&experienceLevel=Mid&company=Tech%20Solutions", "host": ["{{baseUrl}}"], "path": ["api","jobs"], "query": [
+          {"key":"q","value":"react"},{"key":"location","value":"Remote"},{"key":"type","value":"full-time"},{"key":"category","value":"Web Developer"},{"key":"experienceLevel","value":"Mid"},{"key":"company","value":"Tech Solutions"}
+        ] }
+      }
+    },
+    {
+      "name": "Apply to Job",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Authorization","value":"Bearer {{candToken}}"},{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"coverLetter\": \"Excited to apply\"\n}"},
+        "url": { "raw": "{{baseUrl}}/api/jobs/1/apply", "host": ["{{baseUrl}}"], "path": ["api","jobs","1","apply"] }
+      }
+    },
+    {
+      "name": "Employer: Create Job",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Authorization","value":"Bearer {{empToken}}"},{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"title\": \"Full Stack Developer\",\n  \"description\": \"React/Node\",\n  \"location\": \"Remote\",\n  \"salary\": \"$90k-$120k\",\n  \"type\": \"full-time\",\n  \"category\": \"Web Developer\",\n  \"experienceLevel\": \"Mid\",\n  \"applicationDeadline\": \"2025-12-31\"\n}"},
+        "url": { "raw": "{{baseUrl}}/api/employer/job", "host": ["{{baseUrl}}"], "path": ["api","employer","job"] }
+      }
+    },
+    {
+      "name": "Employer: List Jobs",
+      "request": {
+        "method": "GET",
+        "header": [{"key":"Authorization","value":"Bearer {{empToken}}"}],
+        "url": { "raw": "{{baseUrl}}/api/employer/jobs", "host": ["{{baseUrl}}"], "path": ["api","employer","jobs"] }
+      }
+    },
+    {
+      "name": "Candidate: Upload Resume",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Authorization","value":"Bearer {{candToken}}"}],
+        "body": {"mode":"formdata","formdata":[{"key":"resume","type":"file","src":"E:/Chatbot/fyp_backend/resume_parser/sample_resume.txt"}]},
+        "url": { "raw": "{{baseUrl}}/api/candidate/upload", "host": ["{{baseUrl}}"], "path": ["api","candidate","upload"] }
+      }
+    },
+    {
+      "name": "Tests: Start",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Authorization","value":"Bearer {{candToken}}"},{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"testId\": 1,\n  \"applicationId\": 1\n}"},
+        "url": { "raw": "{{baseUrl}}/api/test-attempts/start", "host": ["{{baseUrl}}"], "path": ["api","test-attempts","start"] }
+      }
+    },
+    {
+      "name": "Tests: Submit",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Authorization","value":"Bearer {{candToken}}"}],
+        "url": { "raw": "{{baseUrl}}/api/test-attempts/submit/1", "host": ["{{baseUrl}}"], "path": ["api","test-attempts","submit","1"] }
+      }
+    },
+    {
+      "name": "Admin: Shortlisted",
+      "request": {
+        "method": "GET",
+        "header": [{"key":"Authorization","value":"Bearer {{empToken}}"}],
+        "url": { "raw": "{{baseUrl}}/api/admin/candidates/shortlisted?minScore=80", "host": ["{{baseUrl}}"], "path": ["api","admin","candidates","shortlisted"], "query": [{"key":"minScore","value":"80"}] }
+      }
+    },
+    {
+      "name": "Chat: Conversations",
+      "request": {
+        "method": "GET",
+        "header": [{"key":"Authorization","value":"Bearer {{candToken}}"}],
+        "url": { "raw": "{{baseUrl}}/api/chat/conversations", "host": ["{{baseUrl}}"], "path": ["api","chat","conversations"] }
+      }
+    }
+  ]
+}

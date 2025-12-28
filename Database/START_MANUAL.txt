@@ -1,0 +1,45 @@
+========================================
+MANUALLY BACKEND START KARNE KE LIYE
+========================================
+
+METHOD 1: Command Prompt (CMD) se:
+------------------------------------
+1. Windows + R press karo
+2. "cmd" type karo aur Enter
+3. Ye commands type karo:
+
+cd "C:\Users\dell\Downloads\Final FYP main\Final FYP\Database"
+node server.js
+
+METHOD 2: PowerShell se:
+--------------------------
+1. Windows + R press karo
+2. "powershell" type karo aur Enter
+3. Ye commands type karo:
+
+cd "C:\Users\dell\Downloads\Final FYP main\Final FYP\Database"
+node server.js
+
+METHOD 3: Batch File se (Easiest):
+-----------------------------------
+1. Database folder mein jao
+2. START_BACKEND_WITH_CONSOLE.bat double-click karo
+3. Console automatically khul jayega
+
+========================================
+STOP KARNE KE LIYE:
+========================================
+Console window mein Ctrl+C press karo
+
+========================================
+EXPECTED OUTPUT:
+========================================
+✅ Database connection established successfully
+🚀 Server running at http://localhost:5000
+📍 Environment: development
+
+Aur jab resume upload karo to:
+🔄 Calling resume parser service at: http://localhost:8001/api/resume/parse
+📄 File path: ...
+✅ Parser response: ...
+

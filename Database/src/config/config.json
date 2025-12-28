@@ -1,0 +1,27 @@
+{
+  "development": {
+    "username": "postgres",
+    "password": "12341234",
+    "database": "IT-Catalyst",
+    "host": "localhost",
+    "port": 5432,
+    "dialect": "postgres"
+  },
+  "test": {
+    "username": "postgres",
+    "password": "12341234",
+    "database": "IT-Catalyst",
+    "host": "localhost",
+    "port": 5432,
+    "dialect": "postgres"
+  },
+  "production": {
+    "username": "postgres",
+    "password": "12341234",
+    "database": "IT-Catalyst",
+    "host": "localhost",
+    "port": 5432,
+    "dialect": "postgres"
+  }
+}
+

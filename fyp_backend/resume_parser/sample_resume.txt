@@ -1,0 +1,19 @@
+John Doe
+Email: john.doe@example.com
+Phone: +1 555 123 4567
+
+Summary:
+Full‑stack Web Developer with 5+ years of experience building React and Node.js applications. Skilled in Python, SQL, PostgreSQL, MongoDB, Docker, AWS. Familiar with Agile and Scrum.
+
+Skills:
+React, JavaScript, TypeScript, Node.js, Express, HTML, CSS, Python, Django, Flask, PostgreSQL, MongoDB, Git, Docker, Kubernetes, AWS
+
+Education:
+Bachelor of Science in Computer Science – ABC University
+
+Experience:
+2019–2022 – Frontend Developer – XYZ Tech
+2022–2025 – Full‑stack Engineer – Acme Corp
+
+Certifications:
+AWS Certified Developer Associate
